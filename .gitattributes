@@ -27,3 +27,6 @@
 *.hlsl text
 # The WebGL site in docs/ is served by GitHub Pages, which cannot serve LFS pointers
 docs/** !filter !diff !merge
+# Baked lighting and occlusion data are binary .asset files
+LightingData.asset filter=lfs diff=lfs merge=lfs -text
+OcclusionCullingData.asset filter=lfs diff=lfs merge=lfs -text
