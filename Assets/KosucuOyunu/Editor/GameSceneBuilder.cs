@@ -305,11 +305,11 @@ namespace KosucuOyunu.EditorTools
                 Primitive(PrimitiveType.Cube, "Roof", ring.transform, new Vector3(0f, 6.6f, 0f), new Vector3(13f, 0.8f, 6.2f), m.concrete);
                 MakeStatic(ring);
             }
-            for (float d = TunnelStart + 10f; d < TunnelEnd; d += 22f)
+            for (float d = TunnelStart + 8f; d < TunnelEnd; d += 15f)
             {
                 Frame(spline, d, out Vector3 pos, out _, out _, out Quaternion rot);
-                AddLight("TunnelSpot", tunnel, LightType.Spot, new Color(0.6f, 0.85f, 1f), 9f, 14f, LightmapBakeType.Realtime, LightShadows.Soft,
-                    pos + Vector3.up * 6f, rot * Quaternion.Euler(90f, 0f, 0f), 75f);
+                AddLight("TunnelSpot", tunnel, LightType.Spot, new Color(0.6f, 0.85f, 1f), 45f, 18f, LightmapBakeType.Realtime, LightShadows.Soft,
+                    pos + Vector3.up * 6f, rot * Quaternion.Euler(90f, 0f, 0f), 100f);
             }
         }
 
