@@ -379,7 +379,9 @@ namespace KosucuOyunu.EditorTools
                 int a = rng.Next(-1, 2);
                 int b = a == 1 ? -1 : a + 1;
                 int c = -(a + b);   // the third lane
-                switch (rng.Next(5))
+                int pattern = rng.Next(5);
+                if (d < 130f) pattern = 0;   // warm-up: only coins for the first metres
+                switch (pattern)
                 {
                     case 0:   // coin row
                         CoinRow(d, a);

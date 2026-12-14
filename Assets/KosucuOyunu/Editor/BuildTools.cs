@@ -60,7 +60,9 @@ namespace KosucuOyunu.EditorTools
         static void Build(BuildTarget target, string location)
         {
             RenderSetup.Setup();   // make sure pipeline and player settings are current
-            if (target == BuildTarget.WebGL && Directory.Exists(location)) Directory.Delete(location, true);
+            // Only remove the old player files: docs/ also holds the slides and screenshots.
+            if (target == BuildTarget.WebGL && Directory.Exists(Path.Combine(location, "Build")))
+                Directory.Delete(Path.Combine(location, "Build"), true);
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = Scenes,

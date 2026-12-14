@@ -25,14 +25,17 @@ namespace KosucuOyunu.EditorTools
             // Stage
             Material concrete = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Concrete.mat");
             Material lava = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Lava.mat");
-            GameObject pedestal = Primitive(PrimitiveType.Cylinder, "Pedestal", null, new Vector3(1.4f, -0.15f, 0f), new Vector3(2.2f, 0.15f, 2.2f), concrete);
+            GameObject pedestal = Primitive(PrimitiveType.Cylinder, "Pedestal", null, new Vector3(-2.2f, -0.15f, 0f), new Vector3(2.2f, 0.15f, 2.2f), concrete);
             MakeStatic(pedestal);
-            GameObject pool = Primitive(PrimitiveType.Plane, "LavaPool", null, new Vector3(0f, -0.4f, 0f), new Vector3(4f, 1f, 4f), lava);
+            GameObject pool = Primitive(PrimitiveType.Plane, "LavaPool", null, new Vector3(-2.2f, -0.4f, 0f), new Vector3(0.9f, 1f, 0.9f), lava);
             MakeStatic(pool, lightmapped: false);
+            Material ground = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialFolder}/Ground_Volcanic.mat");
+            GameObject floor = Primitive(PrimitiveType.Plane, "Ground", null, new Vector3(0f, -0.45f, 0f), new Vector3(30f, 1f, 30f), ground);
+            MakeStatic(floor, lightmapped: false);
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterBuilder.PrefabPath);
             var runner = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            runner.transform.SetPositionAndRotation(new Vector3(1.4f, 0f, 0f), Quaternion.Euler(0f, 200f, 0f));
+            runner.transform.SetPositionAndRotation(new Vector3(-2.2f, 0f, 0f), Quaternion.Euler(0f, 200f, 0f));
 
             Light key = AddLight("KeySpot", null, LightType.Spot, new Color(1f, 0.85f, 0.7f), 12f, 12f, LightmapBakeType.Realtime, LightShadows.Soft,
                 new Vector3(1.5f, 5f, 3f), Quaternion.LookRotation(new Vector3(-1.5f, -4f, -3f)), 45f);

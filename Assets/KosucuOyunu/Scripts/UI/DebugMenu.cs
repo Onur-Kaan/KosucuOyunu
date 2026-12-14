@@ -65,7 +65,7 @@ namespace KosucuOyunu.UI
                         $"  world: {w.LanternWorldPosition:F2}";
             }
 
-            GUI.Box(new Rect(10, 70, 360, 190), text, style);
+            GUI.Box(new Rect(10, 140, 380, 190), text, style);
         }
     }
 }
