@@ -69,6 +69,14 @@ namespace KosucuOyunu.EditorTools
             return sum / norm;
         }
 
+        /// <summary>GLSL-style smoothstep: 0 below edge0, 1 above edge1, smooth in between.
+        /// (Unity's Mathf.SmoothStep interpolates between its first two arguments instead.)</summary>
+        static float Smooth(float edge0, float edge1, float x)
+        {
+            float t = Mathf.Clamp01((x - edge0) / (edge1 - edge0));
+            return t * t * (3f - 2f * t);
+        }
+
         static float Fade(float t) => t * t * t * (t * (t * 6f - 15f) + 10f);
 
         static int Hash(int x, int y)
@@ -97,7 +105,7 @@ namespace KosucuOyunu.EditorTools
                 float u = (float)x / size, v = (float)y / size;
                 float cu = Mathf.Repeat(u * 2f, 1f), cv = Mathf.Repeat(v * 2f, 1f);
                 float edge = Mathf.Min(Mathf.Min(cu, 1f - cu), Mathf.Min(cv, 1f - cv));   // distance to slab border
-                float slab = Mathf.SmoothStep(0.012f, 0.04f, edge);                           // 0 grout -> 1 slab
+                float slab = Smooth(0.012f, 0.04f, edge);                           // 0 grout -> 1 slab
                 float detail = Fbm(u, v, 8, 5);
                 int cell = (int)(u * 2f) + (int)(v * 2f) * 2;
                 float tint = 0.85f + 0.15f * Mathf.Sin(cell * 2.3f);
@@ -107,7 +115,7 @@ namespace KosucuOyunu.EditorTools
                 Color stone = Color.Lerp(new Color(0.48f, 0.47f, 0.5f), new Color(0.72f, 0.68f, 0.64f), detail) * tint;
                 albedo[i] = Color.Lerp(new Color(0.08f, 0.07f, 0.07f), stone, slab);
                 mask[i] = new Color(0f, 0f, 0f, Mathf.Lerp(0.05f, 0.18f + detail * 0.15f, slab));   // R metallic, A smoothness
-                float occlusion = Mathf.Lerp(0.45f, 1f, Mathf.SmoothStep(0f, 0.06f, edge));
+                float occlusion = Mathf.Lerp(0.45f, 1f, Smooth(0f, 0.06f, edge));
                 ao[i] = new Color(occlusion, occlusion, occlusion, 1f);
             }
             Save("Road_Albedo", albedo, size, Kind.Color);
@@ -128,7 +136,7 @@ namespace KosucuOyunu.EditorTools
                 float n = Fbm((float)x / size, (float)y / size, 4, 6);
                 int i = y * size + x;
                 height[i] = n;
-                albedo[i] = Color.Lerp(new Color(0.06f, 0.05f, 0.05f), new Color(0.32f, 0.18f, 0.12f), Mathf.SmoothStep(0.35f, 0.7f, n));
+                albedo[i] = Color.Lerp(new Color(0.12f, 0.09f, 0.08f), new Color(0.42f, 0.24f, 0.16f), Smooth(0.35f, 0.7f, n));
             }
             Save("Ground_Perlin", albedo, size, Kind.Color);
             Save("Ground_Normal", HeightToNormal(height, size, 6f), size, Kind.Normal);
@@ -171,7 +179,7 @@ namespace KosucuOyunu.EditorTools
                 float border = Mathf.Min(Mathf.Min(u, 1f - u), Mathf.Min(v, 1f - v));
                 bool frame = border < 0.08f;
                 float plank = Mathf.Repeat(v * 4f, 1f);
-                float gap = Mathf.SmoothStep(0f, 0.04f, Mathf.Min(plank, 1f - plank));
+                float gap = Smooth(0f, 0.04f, Mathf.Min(plank, 1f - plank));
                 float grain = Fbm(u * 0.25f, v, 4, 4);
                 float rings = Mathf.Sin((u * 40f + grain * 6f)) * 0.5f + 0.5f;
 
@@ -252,7 +260,7 @@ namespace KosucuOyunu.EditorTools
                     c = Color.Lerp(horizon, zenith, t);
                     float sun = Mathf.Max(0f, Vector3.Dot(dir, sunDir));
                     c += new Color(1f, 0.6f, 0.3f) * (Mathf.Pow(sun, 64f) * 1.2f + Mathf.Pow(sun, 6f) * 0.25f);
-                    float cloud = Mathf.SmoothStep(0.5f, 0.75f, Fbm(u * 1f, v * 0.5f, 8, 5));
+                    float cloud = Smooth(0.5f, 0.75f, Fbm(u * 1f, v * 0.5f, 8, 5));
                     float band = Mathf.Clamp01(1f - Mathf.Abs(v - 0.62f) * 6f);
                     c = Color.Lerp(c, new Color(0.55f, 0.3f, 0.35f), cloud * band * 0.7f);
                 }
