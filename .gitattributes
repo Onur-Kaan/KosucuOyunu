@@ -25,3 +25,5 @@
 *.cs text diff=csharp
 *.shader text
 *.hlsl text
+# The WebGL site in docs/ is served by GitHub Pages, which cannot serve LFS pointers
+docs/** !filter !diff !merge

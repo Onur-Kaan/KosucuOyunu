@@ -59,6 +59,7 @@ namespace KosucuOyunu.EditorTools
 
         static void Build(BuildTarget target, string location)
         {
+            RenderSetup.Setup();   // make sure pipeline and player settings are current
             if (target == BuildTarget.WebGL && Directory.Exists(location)) Directory.Delete(location, true);
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

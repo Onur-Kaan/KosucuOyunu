@@ -38,16 +38,17 @@ namespace KosucuOyunu.EditorTools
 
         static UniversalRenderPipelineAsset CreatePipeline()
         {
-            var existing = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
-            if (existing != null) return existing;
-
-            var rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
-            rendererData.postProcessData = AssetDatabase.LoadAssetAtPath<PostProcessData>(
-                "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
-            AssetDatabase.CreateAsset(rendererData, RendererPath);
-
-            UniversalRenderPipelineAsset pipeline = UniversalRenderPipelineAsset.Create(rendererData);
-            AssetDatabase.CreateAsset(pipeline, PipelinePath);
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(RendererPath);
+            if (pipeline == null)
+            {
+                rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
+                rendererData.postProcessData = AssetDatabase.LoadAssetAtPath<PostProcessData>(
+                    "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+                AssetDatabase.CreateAsset(rendererData, RendererPath);
+                pipeline = UniversalRenderPipelineAsset.Create(rendererData);
+                AssetDatabase.CreateAsset(pipeline, PipelinePath);
+            }
 
             // Private serialized fields are set through SerializedObject (same as editing them in the Inspector).
             var so = new SerializedObject(pipeline);
@@ -57,7 +58,9 @@ namespace KosucuOyunu.EditorTools
             so.FindProperty("m_AdditionalLightsRenderingMode").intValue = (int)LightRenderingMode.PerPixel;
             so.FindProperty("m_AdditionalLightsPerObjectLimit").intValue = 6;
             so.FindProperty("m_AdditionalLightShadowsSupported").boolValue = true;
-            so.FindProperty("m_AdditionalLightsShadowmapResolution").intValue = 1024;
+            // 5 tunnel spot lights cast shadows at the same time: a 2048 atlas fits them at 512 each.
+            so.FindProperty("m_AdditionalLightsShadowmapResolution").intValue = 2048;
+            so.FindProperty("m_AdditionalLightsShadowResolutionTierHigh").intValue = 512;
             so.FindProperty("m_ShadowDistance").floatValue = 70f;
             so.FindProperty("m_ShadowCascadeCount").intValue = 2;
             so.FindProperty("m_SoftShadowsSupported").boolValue = true;

@@ -128,7 +128,7 @@ namespace KosucuOyunu.EditorTools
             sky.SetTexture("_MainTex", ProceduralTextures.Load("Sky_Panoramic"));
             sky.SetFloat("_Mapping", 1f);      // latitude-longitude layout
             sky.SetFloat("_ImageType", 0f);    // 360 degrees
-            sky.SetFloat("_Exposure", 1.1f);
+            sky.SetFloat("_Exposure", 1.3f);
             RenderSettings.skybox = SaveMaterial(sky, "Sky_Panoramic");
             RenderSettings.ambientMode = AmbientMode.Skybox;
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
@@ -141,7 +141,7 @@ namespace KosucuOyunu.EditorTools
 
         static Light CreateSun()
         {
-            Light sun = AddLight("Sun", null, LightType.Directional, SunColor, 1.8f, 0f, LightmapBakeType.Mixed, LightShadows.Soft,
+            Light sun = AddLight("Sun", null, LightType.Directional, SunColor, 2.3f, 0f, LightmapBakeType.Mixed, LightShadows.Soft,
                 Vector3.zero, Quaternion.Euler(32f, -40f, 0f));
             // Tuned shadow bias: enough depth/normal offset against shadow acne on the long flat road,
             // small enough that thin objects (coins, legs) do not detach from their shadows (Peter Panning).

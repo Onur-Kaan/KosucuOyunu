@@ -104,9 +104,9 @@ namespace KosucuOyunu.EditorTools
 
                 int i = y * size + x;
                 height[i] = slab * (0.8f + 0.2f * detail);
-                Color stone = Color.Lerp(new Color(0.30f, 0.31f, 0.34f), new Color(0.52f, 0.50f, 0.50f), detail) * tint;
+                Color stone = Color.Lerp(new Color(0.48f, 0.47f, 0.5f), new Color(0.72f, 0.68f, 0.64f), detail) * tint;
                 albedo[i] = Color.Lerp(new Color(0.08f, 0.07f, 0.07f), stone, slab);
-                mask[i] = new Color(0f, 0f, 0f, Mathf.Lerp(0.1f, 0.35f + detail * 0.3f, slab));   // R metallic, A smoothness
+                mask[i] = new Color(0f, 0f, 0f, Mathf.Lerp(0.05f, 0.18f + detail * 0.15f, slab));   // R metallic, A smoothness
                 float occlusion = Mathf.Lerp(0.45f, 1f, Mathf.SmoothStep(0f, 0.06f, edge));
                 ao[i] = new Color(occlusion, occlusion, occlusion, 1f);
             }
@@ -227,8 +227,8 @@ namespace KosucuOyunu.EditorTools
             const int w = 2048, h = 1024;
             var px = new Color[w * h];
             Vector3 sunDir = Quaternion.Euler(-8f, 140f, 0f) * Vector3.forward;
-            Color zenith = new Color(0.06f, 0.07f, 0.2f);
-            Color horizon = new Color(0.95f, 0.45f, 0.25f);
+            Color zenith = new Color(0.16f, 0.15f, 0.38f);
+            Color horizon = new Color(1f, 0.62f, 0.38f);
             Color ground = new Color(0.07f, 0.04f, 0.05f);
 
             for (int y = 0; y < h; y++)
@@ -239,12 +239,12 @@ namespace KosucuOyunu.EditorTools
                 float azimuth = u * Mathf.PI * 2f;
                 var dir = new Vector3(Mathf.Sin(azimuth) * Mathf.Cos(elevation), Mathf.Sin(elevation), Mathf.Cos(azimuth) * Mathf.Cos(elevation));
 
-                float mountain = 0.02f + 0.07f * Fbm(u, 0.3f, 6, 4);   // silhouette height above the horizon (in v)
+                float mountain = 0.008f + 0.03f * Fbm(u, 0.3f, 6, 4);   // silhouette height above the horizon (in v)
                 Color c;
                 if (v < 0.5f + mountain)
                 {
                     float fade = Mathf.Clamp01((0.5f + mountain - v) * 12f);
-                    c = Color.Lerp(new Color(0.16f, 0.08f, 0.09f), ground, fade);
+                    c = Color.Lerp(new Color(0.55f, 0.3f, 0.3f), ground, fade);
                 }
                 else
                 {

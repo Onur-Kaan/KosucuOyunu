@@ -7,7 +7,7 @@ Shader "KosucuOyunu/LavaFlow"
     Properties
     {
         _NoiseMap ("Noise (procedural)", 2D) = "gray" {}
-        [HDR] _HotColor ("Hot Colour", Color) = (8, 2.4, 0.3, 1)
+        [HDR] _HotColor ("Hot Colour", Color) = (3.5, 1.1, 0.15, 1)
         _CoolColor ("Crust Colour", Color) = (0.12, 0.02, 0.01, 1)
         _ScrollA ("Scroll Speed Layer A (uv/s)", Vector) = (0.02, 0.35, 0, 0)
         _ScrollB ("Scroll Speed Layer B (uv/s)", Vector) = (-0.03, 0.22, 0, 0)
